@@ -1,0 +1,87 @@
+/* Desafios com temporizador, slide do SWISH e operadores numéricos. */
+
+/* ---------- temporizador: relógio de bolso no alto da página ---------- */
+.folha--crono .titulo { padding-right: 350px; }
+.crono { position: absolute; right: 100px; top: 122px; z-index: 4; }
+.crono__b { display: grid; grid-template-columns: 92px auto; grid-template-rows: auto auto; column-gap: 18px; align-items: center; padding: 8px 20px 8px 10px; border: 3px solid var(--tinta); background: var(--papel-claro); color: var(--tinta); cursor: pointer; box-shadow: 5px 5px 0 rgba(28, 23, 18, .25); text-align: left; }
+.crono__b:hover { background: #fffaf0; }
+.crono__b:focus-visible, .crono__op button:focus-visible { outline: 4px solid var(--lacre); outline-offset: 3px; }
+.crono__m { position: relative; grid-row: 1 / 3; width: 92px; height: 92px; border-radius: 50%; border: 6px solid var(--latao-escuro); box-shadow: 0 0 0 2px var(--tinta); background: conic-gradient(var(--lacre) calc(var(--f, 1) * 360deg), #e4d5ae 0); }
+.crono__m::before { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: var(--papel-claro); border: 2px solid var(--tinta); }
+.crono__m::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 4px; height: 27px; margin-left: -2px; background: var(--tinta); transform-origin: 50% 100%; transform: rotate(calc(var(--f, 1) * 360deg)); }
+.crono__t { font: 700 58px/1 var(--f-mono); letter-spacing: -.04em; }
+.crono__r { font: 800 17px/1.1 var(--f-titulo); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); white-space: nowrap; }
+.crono__op { position: absolute; right: 0; top: 100%; display: flex; gap: 6px; padding-top: 8px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.crono:hover .crono__op, .crono:focus-within .crono__op { opacity: 1; pointer-events: auto; }
+.crono__op button { padding: 8px 10px 6px; border: 2px solid var(--tinta); background: var(--papel-claro); color: var(--tinta); font: 800 17px/1 var(--f-titulo); white-space: nowrap; cursor: pointer; }
+.crono__op button:hover { background: var(--tinta); color: var(--papel-claro); }
+.crono--on .crono__b { border-color: var(--azevinho); }
+.crono--perto .crono__t { color: var(--lacre); }
+.crono--perto.crono--on .crono__m { animation: crono-pulso 1s ease-in-out infinite; }
+.crono--fim .crono__b { background: var(--lacre); border-color: var(--lacre-escuro); color: #fff6e6; animation: crono-fim .5s ease-in-out 3; }
+.crono--fim .crono__r { color: #fff6e6; font-size: 15px; letter-spacing: .06em; }
+@keyframes crono-pulso { 50% { transform: scale(1.07); } }
+@keyframes crono-fim { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+.slide--jornal .folha--crono .titulo { padding-left: 330px; padding-right: 330px; }
+.slide--jornal .crono { right: 48px; top: 152px; }
+.slide--jornal .crono__b { grid-template-columns: 70px auto; padding: 4px 14px 4px 8px; column-gap: 12px; }
+.slide--jornal .crono__m { width: 70px; height: 70px; border-width: 5px; }
+.slide--jornal .crono__m::before { inset: 11px; } .slide--jornal .crono__m::after { height: 20px; }
+.slide--jornal .crono__t { font-size: 44px; } .slide--jornal .crono__r { font-size: 14px; }
+.miniatura .crono__op { display: none; }
+
+/* ---------- lista de desafio: pergunta e resposta na mesma linha ---------- */
+.corpo .dlista { display: flex; flex-direction: column; gap: 12px; }
+.dlista li { display: grid; grid-template-columns: 62px minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: center; min-height: 88px; padding: 10px 26px; background: rgba(250, 243, 224, .55); border: 2px dashed rgba(28, 23, 18, .32); }
+.slide--jornal .dlista li { background: transparent; border: 0; border-bottom: 1px solid var(--tinta); }
+.dlista__q { font-size: 38px; line-height: 1.2; }
+.dlista__q code { font: 600 44px/1.1 var(--f-mono); }
+.dlista__r { font: 700 34px/1.2 var(--f-titulo); color: var(--azevinho); }
+.dlista__r .pl { font-size: 36px; }
+.dlista__r em { font-style: italic; }
+.dlista--pilha li { grid-template-columns: 56px minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; padding: 10px 10px; }
+.dlista--pilha .dlista__q code, .dlista--pilha .dlista__r .pl { font-size: 31px; }
+.dregra { position: relative; display: inline-block; }
+.dregra b { position: absolute; left: 0; top: 0; color: var(--lacre); background: var(--papel-claro); width: 100%; text-align: center; }
+
+/* ---------- SWISH: endereço grande ---------- */
+.folha--swish .titulo { font-size: 132px; line-height: 1; }
+.endereco { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 268px; padding: 34px 300px 38px 44px; background: var(--papel-claro); border: 5px double var(--tinta); box-shadow: 8px 8px 0 rgba(28, 23, 18, .2); }
+.endereco__url { margin: 12px 0 0 !important; font: 700 88px/1.1 var(--f-mono); letter-spacing: -.03em; color: var(--lacre); white-space: nowrap; }
+.endereco__qr { position: absolute; right: 34px; top: 50%; width: 216px; height: 216px; margin-top: -108px; }
+.endereco__qr svg { display: block; width: 100%; height: 100%; }
+.endereco__passos li { display: flex; align-items: center; gap: 20px; font-size: 32px; line-height: 1.25; }
+
+/* ---------- SWISH: a tela e as três partes ---------- */
+.swish { display: grid; grid-template-columns: minmax(0, 1110px) minmax(0, 1fr); gap: 44px; align-items: stretch; }
+.swish__tela { position: relative; align-self: center; border: 6px solid var(--tinta); box-shadow: 10px 10px 0 rgba(138, 28, 20, .75); background: #fff; }
+.swish__tela img { display: block; width: 100%; height: auto; }
+.swish__alvo { position: absolute; border: 6px solid var(--c); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); pointer-events: none; }
+.swish__alvo b { position: absolute; left: -6px; bottom: 100%; padding: 7px 12px 5px; background: var(--c); color: #fff; font: 800 22px/1 var(--f-titulo); font-style: normal; letter-spacing: .1em; text-transform: uppercase; }
+.swish__alvo--1 { --c: var(--lacre); left: .4%; top: 14.2%; width: 49.2%; height: 84.8%; }
+.swish__alvo--2 { --c: #7a5714; left: 50.8%; top: 73.6%; width: 48.8%; height: 25.6%; }
+.swish__alvo--3 { --c: var(--azevinho); left: 50.8%; top: 61%; width: 48.8%; height: 11%; }
+.swish__alvo--1 b, .swish__alvo--2 b { bottom: auto; top: 42%; left: 50%; transform: translateX(-50%); }
+.swish__alvo--2 b { top: 50%; }
+.swish__partes { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.swish__partes .cartao { flex: 1; display: flex; flex-direction: column; justify-content: center; border: 4px solid var(--c); box-shadow: 7px 7px 0 var(--c); background: var(--papel-claro); padding: 14px 26px; }
+.swish__partes .parte-1 { --c: var(--lacre); } .swish__partes .parte-2 { --c: #a67c2e; } .swish__partes .parte-3 { --c: var(--azevinho); }
+.swish__partes h3 { font-size: 44px; text-transform: uppercase; }
+/* apagados até a vez deles, como no slide do Java */
+.swish__partes [data-passo] { opacity: .3; transform: none; filter: grayscale(1); transition: opacity .4s, filter .4s; }
+.swish__partes [data-passo].visto { opacity: 1; filter: none; }
+
+/* ---------- operadores ---------- */
+.op { width: 100%; border-collapse: collapse; background: rgba(250, 243, 224, .55); border: var(--fio); font-size: 33px; line-height: 1.2; }
+.op th, .op td { padding: 12px 24px; text-align: left; border-bottom: 1px solid rgba(28, 23, 18, .35); }
+.op thead th { font: 800 22px/1.1 var(--f-titulo); letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: var(--papel-claro); }
+.op tbody th { width: 220px; } .op tbody th .pl { font-size: 42px; font-weight: 700; color: var(--lacre); }
+.op td .pl { font-size: 1em; } .op td em { font-size: .86em; }
+.op__v { display: inline-block; margin: 0 .25em; padding: .12em .5em .06em; font: 800 .76em/1.1 var(--f-mono); background: var(--azevinho); color: #fff; }
+.op__v--nao { background: var(--lacre); }
+
+.igual .cartao { padding: 24px 34px 28px; }
+.igual h3 .pl { font-size: 64px; }
+.igual p:last-child { font-size: 46px; line-height: 1.6; }
+
+@media (prefers-reduced-motion: reduce) { .crono__m, .crono__b { animation: none !important; } }
