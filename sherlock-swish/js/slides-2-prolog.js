@@ -37,18 +37,18 @@
 
   /* O mesmo formato do slide "Editor, execução e resultado" do minicurso de Java. */
   folha('ambiente-tela', {
-    kicker: 'Mão na massa · SWISH Prolog', titulo: 'Programa, pergunta e resposta',
+    kicker: 'Mão na massa · SWISH Prolog', titulo: 'Onde escrever, perguntar e ver a resposta', longo: true,
     corpo: `
-      <div class="swish">
-        <figure class="swish__tela"><img src="img/swish.webp" width="2000" height="1200" alt="Tela do SWISH: à esquerda o programa, embaixo à direita a pergunta e o botão Run!, em cima à direita a resposta true." decoding="async">
-          <i class="swish__alvo swish__alvo--1" data-passo="1"><b>Programa</b></i>
-          <i class="swish__alvo swish__alvo--2" data-passo="2"><b>Pergunta</b></i>
-          <i class="swish__alvo swish__alvo--3" data-passo="3"><b>Resposta</b></i>
+      <div class="swish swish--guia">
+        <figure class="swish__tela"><img src="img/swish.webp" width="2000" height="1200" alt="Tela do SWISH com três áreas destacadas: 1, à esquerda, escreva fatos e regras; 2, embaixo à direita, faça sua pergunta e clique em Run; 3, acima da pergunta, veja a resposta.">
+          <i class="swish__alvo swish__alvo--1"><b>1 · Fatos e regras</b></i>
+          <i class="swish__alvo swish__alvo--2"><b>2 · Sua pergunta</b></i>
+          <i class="swish__alvo swish__alvo--3"><b>3 · Sua resposta</b></i>
         </figure>
         <div class="swish__partes">
-          <div class="cartao parte-1" data-passo="1"><h3>Programa</h3><p>À esquerda: onde escrevemos as pistas.</p></div>
-          <div class="cartao parte-2" data-passo="2"><h3>Pergunta</h3><p>Embaixo, à direita: escreva e clique em <b>Run!</b></p></div>
-          <div class="cartao parte-3" data-passo="3"><h3>Resposta</h3><p>Em cima, à direita: mostra o resultado.</p></div>
+          <div class="cartao parte-1"><h3>1 · Escreva aqui</h3><p>Aqui você coloca os <strong>fatos e as regras.</strong></p></div>
+          <div class="cartao parte-2"><h3>2 · Pergunte aqui</h3><p>Aqui você faz a <strong>sua pergunta.</strong> Depois, clique em <strong>Run!</strong></p></div>
+          <div class="cartao parte-3"><h3>3 · Veja aqui</h3><p>Aqui aparece a <strong>resposta do Prolog.</strong></p></div>
         </div>
       </div>`
   });

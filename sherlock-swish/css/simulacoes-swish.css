@@ -1,1 +1,13 @@
 .corpo.corpo--swish-demo{display:flex!important;flex-direction:column!important;gap:18px!important;justify-content:flex-start!important;min-height:0}.swish-demo-intro{font-size:29px!important;line-height:1.25!important;margin:0!important;flex:0 0 auto}.swish-demo-img{display:block;width:100%;max-height:660px;object-fit:contain;min-height:0;flex:1 1 auto;filter:drop-shadow(0 5px 8px #0002)}.corpo--swish-demo:before,.corpo--swish-demo:after{display:none!important}
+
+/* Slide 27: as três áreas ficam identificadas desde a entrada. */
+.swish--guia{grid-template-columns:minmax(0,1110px) minmax(0,1fr);gap:36px}
+.swish--guia .swish__alvo{border-width:7px}
+.swish--guia .swish__alvo b{font:700 36px/1.15 Arial,sans-serif;letter-spacing:0;white-space:nowrap;padding:13px 17px;text-transform:none;box-shadow:0 4px 10px #0003}
+.swish--guia .swish__alvo--1 b{top:38%}
+.swish--guia .swish__alvo--2 b{top:35%}
+.swish--guia .swish__alvo--3 b{bottom:100%;left:16px}
+.swish--guia .swish__partes h3{font:700 39px/1.15 Arial,sans-serif;margin:0 0 12px;text-transform:none}
+.swish--guia .swish__partes p{font:400 37px/1.25 Arial,sans-serif;margin:0}
+.swish--guia .swish__partes .cartao{padding:22px;background:#fff8e8;border-width:5px}
+.swish--guia .parte-2{--c:#805800}
