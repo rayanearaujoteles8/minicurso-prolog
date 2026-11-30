@@ -11,3 +11,17 @@
 .swish--guia .swish__partes p{font:400 37px/1.25 Arial,sans-serif;margin:0}
 .swish--guia .swish__partes .cartao{padding:22px;background:#fff8e8;border-width:5px}
 .swish--guia .parte-2{--c:#805800}
+
+/* Comparação: uma expressão por linha, com respiro e resultado alinhado. */
+.comparacao-clara{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.comparacao-clara__painel{padding:30px 34px;border:4px double var(--tinta);background:#fff8e8;min-width:0}
+.comparacao-clara__painel h3{font:700 44px/1.15 var(--f-titulo);color:var(--lacre);margin:0 0 16px}
+.comparacao-clara__intro{font-size:30px!important;line-height:1.35!important;margin:0 0 30px!important}
+.comparacao-clara__exemplo{padding:22px 0;border-top:2px solid #b7a88b}
+.comparacao-clara__exemplo:last-child{padding-bottom:0}
+.comparacao-clara__exemplo>p{font-size:28px!important;line-height:1.2!important;margin:0 0 16px!important}
+.comparacao-clara__exemplo>div{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.comparacao-clara__exemplo .pl{font:500 39px/1.3 var(--f-mono);padding:5px 8px;white-space:nowrap}
+.comparacao-clara__resultado{font:700 32px/1.2 var(--f-mono);padding:10px 17px;color:white;background:#2f4a34;border-radius:4px}
+.comparacao-clara__resultado--nao{background:#8a1c14}
+.comparacao-clara__lembrete{font-size:30px!important;line-height:1.3!important;margin:24px 0 0!important}

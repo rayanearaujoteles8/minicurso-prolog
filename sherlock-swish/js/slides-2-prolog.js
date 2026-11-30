@@ -160,16 +160,23 @@
   });
 
   folha('operadores-igual', {
-    estampa: 'balanca',
     kicker: 'Prolog · Operadores numéricos', titulo: 'Igual na conta ou igual na forma?', longo: true,
     corpo: `
-      <div class="grade g2 igual">
-        <div class="cartao"><p class="sub">Aritmética: faz a conta</p><h3>${pl('=:=', true)} e ${pl('=\\=', true)}</h3>
-          <p>${pl('2 + 3 =:= 5.', true)} <b class="op__v">true</b><br>${pl('2 + 3 =\\= 5.', true)} <b class="op__v op__v--nao">false</b></p></div>
-        <div class="cartao"><p class="sub">Unificação: não faz a conta</p><h3>${pl('=', true)} e ${pl('\\=', true)}</h3>
-          <p>${pl('2 + 3 = 5.', true)} <b class="op__v op__v--nao">false</b><br>${pl('2 + 3 \\= 5.', true)} <b class="op__v">true</b></p></div>
+      <div class="comparacao-clara">
+        <article class="comparacao-clara__painel">
+          <h3>Faz a conta</h3>
+          <p class="comparacao-clara__intro">Primeiro calcula: <strong>2 + 3 vira 5.</strong></p>
+          <div class="comparacao-clara__exemplo"><p>Os valores são iguais?</p><div>${pl('2 + 3 =:= 5.', true)}<b class="comparacao-clara__resultado">true</b></div></div>
+          <div class="comparacao-clara__exemplo"><p>Os valores são diferentes?</p><div>${pl('2 + 3 =\\= 5.', true)}<b class="comparacao-clara__resultado comparacao-clara__resultado--nao">false</b></div></div>
+        </article>
+        <article class="comparacao-clara__painel">
+          <h3>Não faz a conta</h3>
+          <p class="comparacao-clara__intro">Compara os termos: <strong>2 + 3 e 5.</strong></p>
+          <div class="comparacao-clara__exemplo"><p>Os termos podem unificar?</p><div>${pl('2 + 3 = 5.', true)}<b class="comparacao-clara__resultado comparacao-clara__resultado--nao">false</b></div></div>
+          <div class="comparacao-clara__exemplo"><p>Os termos não unificam?</p><div>${pl('2 + 3 \\= 5.', true)}<b class="comparacao-clara__resultado">true</b></div></div>
+        </article>
       </div>
-      ${nota('Por quê', 'para a unificação, <code class="pl">2 + 3</code> e <code class="pl">5</code> são escritos de formas diferentes.')}`
+      <p class="comparacao-clara__lembrete"><strong>Lembre:</strong> os operadores aritméticos calculam; <code>=</code> e <code>\\=</code> não calculam.</p>`
   });
 
   folha('desafio-operadores', {
