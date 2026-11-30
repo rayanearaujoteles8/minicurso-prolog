@@ -252,18 +252,21 @@ feliz(X) :- gosta(X, pizza).`, { rotulo: 'No arquivo', classe: 'codigo--caderno 
       </ol>`
   });
 
-  cena('obrigado', {
-    titulo: 'Obrigado!',
+  folha('obrigado', {
+    kicker: 'Caso encerrado · FlashClip', titulo: 'Obrigado pela presença!',
     corpo: `
-      <div class="fim">
-        <div class="fim__texto">
-          <h1 data-e>O computador não sabia nada.<br><em>Até alguém ensinar.</em></h1>
-          <p class="fim__obrigado" data-e>Obrigado!</p>
-          <p class="fim__url" data-e>${AMBIENTE}</p>
+      <div class="presenca-final">
+        <div class="presenca-final__texto">
+          <p class="presenca-final__chamada">Antes de ir, registre<br>a sua presença.</p>
+          <p>Abra a câmera do celular e <strong>aponte para o QR code.</strong></p>
+          <p>Preencha o formulário de <strong>presença e avaliação</strong> e selecione o minicurso <strong>Prolog.</strong></p>
+          <p class="presenca-final__despedida">Obrigado por investigar com a gente.<br>Boas festas e até a próxima!</p>
         </div>
-        <div class="capa__gravura" data-e>
-          ${ARTE.gravura({ w: 640, h: 780, lua: [330, 300, 205], detetive: [40, 129, .93], torre: .03, semente: 61 })}
-        </div>
+        <figure class="presenca-final__cartao">
+          <a href="https://forms.gle/wE8ge9QJqmoyEGvY9" target="_blank" rel="noopener noreferrer" aria-label="Abrir formulário de presença e avaliação"><span class="presenca-final__qr" data-qr="https://forms.gle/wE8ge9QJqmoyEGvY9"></span></a>
+          <figcaption>Escaneie para registrar a presença</figcaption>
+          <a class="presenca-final__link" href="https://forms.gle/wE8ge9QJqmoyEGvY9" target="_blank" rel="noopener noreferrer">forms.gle/wE8ge9QJqmoyEGvY9</a>
+        </figure>
       </div>`
   });
 })();
