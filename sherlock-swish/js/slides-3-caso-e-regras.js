@@ -184,9 +184,9 @@ estava(bia, cozinha).`;
     kicker: 'Regras · Exemplo 2: regra composta', titulo: 'Exemplo: ser irmão', selo: 'aula',
     corpo: `
       <p>Imagine estes fatos sobre uma família:</p>
-      ${bloco('pai(carlos, joao).\npai(carlos, maria).\nhomem(joao).', { classe: 'codigo--medio' })}
-      <p>A lógica: X é irmão de Y <b>SE</b> eles têm o mesmo pai <b>E</b> X é homem. No código, fica assim:</p>
-      ${bloco('irmao(X, Y) :- pai(Z, X), pai(Z, Y), homem(X).', { classe: 'codigo--medio' })}`
+      ${bloco('pai(carlos, joao).\npai(carlos, maria).', { classe: 'codigo--medio' })}
+      <p>A lógica: X é irmão de Y <b>SE</b> Z é pai de X <b>E</b> Z também é pai de Y. No código, fica assim:</p>
+      ${bloco('irmao(X, Y) :- pai(Z, X), pai(Z, Y).', { classe: 'codigo--medio' })}`
   });
 
   folha('desafio-regra', {
@@ -196,31 +196,6 @@ estava(bia, cozinha).`;
       ${bloco('idade(maria, 17).\nidade(joao, 20).\nidade(carlos, 18).', { classe: 'codigo--medio' })}
       <figure class="codigo codigo--medio"><pre><span class="ln"><span class="t-pred">adulto</span>(<span class="t-var">P</span>) <span class="t-op">:-</span> <span class="t-pred">idade</span>(<span class="t-var">P</span>, <span class="t-var">I</span>), <span class="dregra"><span class="lacuna">________</span><b data-passo="1">I &gt;= 18</b></span>.</span></pre></figure>
       <p data-passo="2">Perguntando ${pl('?- adulto(Quem).')} o Prolog responde ${pl('Quem = joao')} e ${pl('Quem = carlos')}.</p>`
-  });
-
-  folha('regra-culpado', {
-    estampa: 'algemas',
-    kicker: 'O caso · Passo 2 · Regras', titulo: 'A regra do culpado', selo: 'caso',
-    corpo: `
-      <p class="lead">É culpado <b>SE</b> gosta de pizza <b>E</b> estava na cozinha.</p>
-      ${bloco(REGRA, { classe: 'codigo--medio' })}
-      <div class="grade g3 legenda">
-        <div class="cartao"><code class="pl">culpado(P)</code><span>a conclusão</span></div>
-        <div class="cartao"><code class="pl simbolo">:-</code><span>quer dizer: <b>se</b></span></div>
-        <div class="cartao"><code class="pl simbolo">,</code><span>quer dizer: <b>e</b></span></div>
-      </div>
-      <p class="leia">Leia: “P é culpado se P gosta de pizza e P estava na cozinha.”</p>`
-  });
-
-  var P = '<span class="pino t-var">P</span>';
-  folha('mesma-letra', {
-    estampa: 'fio',
-    kicker: 'O caso · Passo 2 · Regras', titulo: 'A mesma letra, a mesma pessoa', selo: 'caso',
-    etapas: 1,
-    corpo: `
-      <figure class="codigo codigo--medio fios"><pre><span class="ln"><span class="fio fio--1" aria-hidden="true"></span><span class="fio fio--2" aria-hidden="true"></span><span class="t-pred">culpado</span>(${P}) <span class="t-op">:-</span> <span class="t-pred">gosta</span>(${P}, pizza), <span class="t-pred">estava</span>(${P}, cozinha).</span></pre></figure>
-      <p class="lead">O ${pl('P')} aparece três vezes.<br><b>É sempre a mesma pessoa.</b></p>
-      ${nota('Por quê', 'tem que ser a mesma pessoa gostando de pizza e estando na cozinha.')}`
   });
 
   folha('caderno-completo', {

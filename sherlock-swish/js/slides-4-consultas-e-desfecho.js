@@ -13,96 +13,6 @@
       '<p class="qa__r">' + pl(resposta) + (comentario ? ' <span>' + comentario + '</span>' : '') + '</p></div></div>';
   }
 
-  folha('consultas', {
-    estampa: 'lanterna',
-    kicker: 'Prolog · Consultas', titulo: 'Como fazer consultas?',
-    corpo: `
-      <div class="lado lado--70">
-        <div class="pilha">
-          <p class="lead">É a hora da mágica: o momento em que você faz perguntas ao computador, e ele usa os fatos e as regras que você criou para investigar e responder como um detetive.</p>
-          <p>Na tela de execução do Prolog (o terminal ou console), você vai ver o símbolo ${pl('?-')}. É ali que você digita suas perguntas, sempre terminando com um ponto final ( ${pl('.')} ).</p>
-        </div>
-        <div class="grande-simbolo" aria-hidden="true"><code>?-</code>${icone('lupa')}</div>
-      </div>`
-  });
-
-  folha('preparando', {
-    estampa: 'mesa-posta',
-    kicker: 'Consultas · Preparando o teste', titulo: 'Preparando o teste', selo: 'aula',
-    corpo: `
-      <div class="lado lado--40">
-        <div class="pilha">
-          <p class="lead">Imagine que já escrevemos estes fatos e esta regra no nosso arquivo.</p>
-          ${nota('Agora', 'vamos fazer quatro tipos de perguntas ao sistema.')}
-        </div>
-        ${bloco(`% Fatos
-gosta(maria, pizza).
-gosta(joao, pizza).
-gosta(ana, salada).
-
-% Regra: alguém é feliz SE gosta de pizza
-feliz(X) :- gosta(X, pizza).`, { rotulo: 'No arquivo', classe: 'codigo--caderno codigo--denso' })}
-      </div>`
-  });
-
-  folha('tipo1', {
-    kicker: 'Consultas · Tipo 1', titulo: 'Perguntas de sim ou não', selo: 'aula',
-    corpo: `
-      <p>Quando você usa apenas letras minúsculas, está perguntando se algo específico é verdade ou mentira.</p>
-      <div class="grade g2">
-        ${qa('“A Maria gosta de pizza?”', '?- gosta(maria, pizza).', 'true.', 'Sim, é verdade!', 1)}
-        ${qa('“A Ana é feliz?”', '?- feliz(ana).', 'false.', 'Não, porque ela gosta de salada, não de pizza.', 2)}
-      </div>`
-  });
-
-  folha('tipo2', {
-    estampa: { img: 'cloche', onde: 'lado' },
-    kicker: 'Consultas · Tipo 2', titulo: 'Perguntas de “quem?” ou “o quê?”', selo: 'aula',
-    corpo: `
-      <p>Quando você coloca uma palavra com letra maiúscula (como ${pl('X')} ou ${pl('Pessoa')}), pede ao Prolog que descubra o valor que torna a frase verdadeira. Se descobrir, ele guarda o valor na variável e mostra na tela.</p>
-      <div class="grade g1 estreita">
-        ${qa('“O que a Ana gosta de comer?”', '?- gosta(ana, Oque).', 'Oque = salada.', '', 1)}
-      </div>`
-  });
-
-  folha('tipo3', {
-    estampa: 'ampulheta',
-    kicker: 'Consultas · Tipo 3', titulo: 'Perguntas com várias respostas', selo: 'aula',
-    etapas: 3,
-    corpo: `
-      <p>Às vezes existe mais de uma resposta certa. O Prolog sempre mostra a primeira que encontrar e fica esperando.</p>
-      <div class="lado lado--55">
-        <ol class="passos-v passos-v--compacto">
-          <li data-passo="1"><span class="num">1</span><p>Você pergunta: “Quem é feliz?”</p></li>
-          <li data-passo="2"><span class="num">2</span><p>Prolog responde ${pl('Quem = maria')} e o cursor fica esperando você decidir.</p></li>
-          <li data-passo="3"><span class="num">3</span><p>Você aperta ${pl(';')} (“e quem mais?”) e ele mostra ${pl('Quem = joao.')}, agora com ponto final: acabaram as respostas.</p></li>
-        </ol>
-        <figure class="codigo codigo--terminal"><figcaption class="codigo__rotulo">No SWISH</figcaption><pre><span class="ln" data-passo="1"><span class="t-op">?-</span> <span class="t-pred">feliz</span>(<span class="t-var">Quem</span>).</span><span class="ln" data-passo="2"><span class="t-var">Quem</span> = maria<span class="espera" aria-hidden="true"></span><span class="mais" data-passo="3"> ;</span></span><span class="ln" data-passo="3"><span class="t-var">Quem</span> = joao.</span></pre></figure>
-      </div>`
-  });
-
-  folha('tipo4', {
-    kicker: 'Consultas · Tipo 4', titulo: 'Perguntas combinadas', selo: 'aula',
-    etapas: 3,
-    corpo: `
-      <p>Assim como usamos a vírgula nas regras, você também pode usá-la nas consultas para fazer perguntas com múltiplas condições ao mesmo tempo.</p>
-      <div class="lado lado--55">
-        <div class="pilha">
-          <p class="qa__fala">“O que tanto a Maria quanto o João gostam de comer?”</p>
-          ${term('', '?- gosta(maria, X), gosta(joao, X).', null, 'codigo--medio')}
-          <div data-passo="3">${term('', 'X = pizza.', null, 'codigo--medio codigo--resposta')}</div>
-        </div>
-        <div class="pilha">
-          <p class="rotulo">Como o Prolog pensa</p>
-          <ol class="passos-v passos-v--compacto">
-            <li data-passo="1"><span class="num">1</span><p>Olha o que a Maria gosta (${pl('X')}) e guarda esse valor.</p></li>
-            <li data-passo="2"><span class="num">2</span><p>Verifica se o João também gosta dessa mesma coisa ${pl('X')}.</p></li>
-            <li data-passo="3"><span class="num">3</span><p>Se os dois gostarem, mostra o resultado!</p></li>
-          </ol>
-        </div>
-      </div>`
-  });
-
   folha('desafio-consulta', {
     kicker: 'Desafio 7 · Consultas', titulo: 'O que o Prolog responde?', selo: 'aula', classe: 'desafio', tempo: 120,
     corpo: `
@@ -114,44 +24,6 @@ feliz(X) :- gosta(X, pizza).`, { rotulo: 'No arquivo', classe: 'codigo--caderno 
           [pl('?- gosta(Quem, salada).'), pl('Quem = ana')],
           [pl('?- gosta(ana, Comida).'), pl('Comida = salada')]
         ], 'dlista--pilha')}
-      </div>`
-  });
-
-  folha('quem-gosta', {
-    estampa: 'fatia',
-    kicker: 'O caso · Passo 3 · Consultas', titulo: 'Quem gosta de pizza?', selo: 'caso',
-    corpo: `
-      <div class="lado lado--50">
-        <div class="pilha">
-          <p class="lead">Letra maiúscula quer dizer <b>alguém</b>. O Prolog preenche o espaço.</p>
-          ${nota('Dica', 'clique em <b>Next</b> para ver a outra resposta (no console, é o <code class="pl simbolo">;</code>). O <code class="pl">false.</code> no fim quer dizer: não há mais respostas.')}
-        </div>
-        ${term('No SWISH', '?- gosta(Quem, pizza).\nQuem = ana ;\nQuem = leo ;\nfalse.', [0, 1, 2, 3])}
-      </div>`
-  });
-
-  folha('desafio3', {
-    estampa: 'fogao',
-    kicker: 'Desafio 8 · Consultas', titulo: 'Quem estava na cozinha?', selo: 'caso', classe: 'desafio', tempo: 90,
-    corpo: `
-      <p class="lead">Você conhece as pistas. Agora escreva a pergunta em Prolog.</p>
-      <figure class="codigo codigo--grande codigo--terminal"><pre><span class="ln"><span class="t-op">?-</span> <span class="lacuna">______</span>(<span class="t-var">Quem</span>, <span class="lacuna">_______</span>).</span></pre></figure>
-      ${nota('Dica', 'é igual à pergunta anterior. Só mudam duas palavras.')}`
-  });
-
-  function chip(nome) {
-    return '<span class="chip">' + icone('retrato-' + nome, 'retrato') + pl('Quem = ' + nome) + '</span>';
-  }
-  folha('desafio3-resposta', {
-    estampa: 'pegadas',
-    kicker: 'Desafio 8 · Resposta', titulo: 'Leo e Bia estavam na cozinha', selo: 'caso',
-    corpo: `
-      <div class="lado lado--50">
-        <div class="pilha">
-          ${term('', '?- estava(Quem, cozinha).', null, 'codigo--medio')}
-          <div class="chips">${chip('leo')}${chip('bia')}</div>
-        </div>
-        ${term('No SWISH', '?- estava(Quem, cozinha).\nQuem = leo ;\nQuem = bia.')}
       </div>`
   });
 
@@ -167,6 +39,31 @@ feliz(X) :- gosta(X, pizza).`, { rotulo: 'No arquivo', classe: 'codigo--caderno 
         ${par('Estavam na cozinha', 'leo', 'bia', 'Leo e Bia')}
       </div>
       ${nota('E agora?', 'uma pergunta sozinha não resolve o caso.')}`
+  });
+
+  folha('regra-culpado', {
+    estampa: 'algemas',
+    kicker: 'O caso · Passo 2 · Regras', titulo: 'A regra do culpado', selo: 'caso',
+    corpo: `
+      <p class="lead">É culpado <b>SE</b> gosta de pizza <b>E</b> estava na cozinha.</p>
+      ${bloco(window.FLASHCLIP_CASO.regra, { classe: 'codigo--medio' })}
+      <div class="grade g3 legenda">
+        <div class="cartao"><code class="pl">culpado(P)</code><span>a conclusão</span></div>
+        <div class="cartao"><code class="pl simbolo">:-</code><span>quer dizer: <b>se</b></span></div>
+        <div class="cartao"><code class="pl simbolo">,</code><span>quer dizer: <b>e</b></span></div>
+      </div>
+      <p class="leia">Leia: “P é culpado se P gosta de pizza e P estava na cozinha.”</p>`
+  });
+
+  var P = '<span class="pino t-var">P</span>';
+  folha('mesma-letra', {
+    estampa: 'fio',
+    kicker: 'O caso · Passo 2 · Regras', titulo: 'A mesma letra, a mesma pessoa', selo: 'caso',
+    etapas: 1,
+    corpo: `
+      <figure class="codigo codigo--medio fios"><pre><span class="ln"><span class="fio fio--1" aria-hidden="true"></span><span class="fio fio--2" aria-hidden="true"></span><span class="t-pred">culpado</span>(${P}) <span class="t-op">:-</span> <span class="t-pred">gosta</span>(${P}, pizza), <span class="t-pred">estava</span>(${P}, cozinha).</span></pre></figure>
+      <p class="lead">O ${pl('P')} aparece três vezes.<br><b>É sempre a mesma pessoa.</b></p>
+      ${nota('Por quê', 'tem que ser a mesma pessoa gostando de pizza e estando na cozinha.')}`
   });
 
   function teste(nome, gosta, estava, veredito, n) {

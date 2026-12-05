@@ -42,7 +42,7 @@
     ['pizza', 'pegadas', 'carta', 'lupa', 'algemas', 'corvo', 'lanterna', 'capacete', 'chave', 'lampiao', 'relogio', 'caderno'],
     ['consulta', 'coruja', 'azevinho', 'pizza', 'pudim', 'raio', 'guirlanda', 'carimbo', 'bengala', 'presente', 'globo', 'chapeu']
   ];
-  var MARCOS = ['parte2', 'noite', 'consultas'];            /* onde cada parte começa */
+  var MARCOS = ['parte2', 'noite', 'desafio-consulta'];            /* onde cada parte começa */
   var FIXAS = {
     capa: ['porta', 'coruja', 'big-ben'], noite: ['pizza', 'lampiao', 'pegadas'],
     resolvido: ['carimbo', 'pizza', 'algemas'], obrigado: ['presente', 'guirlanda', 'raio']

@@ -53,6 +53,24 @@
       </div>`
   });
 
+  /* Primeiro print: o Hello World que "tira a maldição" de quem começa uma linguagem nova. */
+  folha('desafio-hello', {
+    kicker: 'Desafio · Primeiro print', titulo: 'Quebre a maldição do Hello World', selo: 'aula', classe: 'desafio', tempo: 90,
+    corpo: `
+      <p class="lead">Diz a lenda: quem começa uma linguagem nova sem escrever <b>Hello World</b> fica amaldiçoado. No SWISH, faça o Prolog mostrar essa frase na tela.</p>
+      ${nota('Dica', '<code class="pl">writeln</code> mostra um texto na tela e já pula para a linha de baixo. O texto vai entre aspas simples.')}
+      <div class="lado lado--50 topo">
+        <div class="pilha" data-passo="1">
+          <p class="sub">Na pergunta (2)</p>
+          <figure class="codigo codigo--terminal codigo--medio"><pre><span class="ln"><span class="t-op">?-</span> <span class="t-pred">writeln</span><span class="t-pt">(</span>'Hello World'<span class="t-pt">).</span></span></pre></figure>
+        </div>
+        <div class="pilha" data-passo="2">
+          <p class="sub">Na resposta (3)</p>
+          ${bloco('Hello World\ntrue.', { classe: 'codigo--terminal codigo--medio', cru: true })}
+        </div>
+      </div>`
+  });
+
   folha('fatos', {
     estampa: 'caderno',
     kicker: 'Prolog · Fatos', titulo: 'Construindo fatos',
